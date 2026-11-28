@@ -22,16 +22,19 @@ internal sealed partial class TextEditorViewModel : ViewModelBase
     public IReadOnlyList<string> AvailableModels { get; }
 
     [ObservableProperty]
-    private string _selectedModel = string.Empty;
+    private string _selectedModel;
 
     [ObservableProperty]
-    private string _text = string.Empty;
+    private string _text;
 
     [ObservableProperty]
-    private string _correctedText = string.Empty;
+    private string _correctedText;
 
     [ObservableProperty]
-    private string _errorMessage = string.Empty;
+    private TimeSpan _duration;
+
+    [ObservableProperty]
+    private long _tokenUsage;
 
     public TextEditorViewModel(ITextCorrectionService correctionService, ILocalizer localizer, IOptions<ChatClientSettings> clientOptions)
     {
@@ -41,23 +44,24 @@ internal sealed partial class TextEditorViewModel : ViewModelBase
         _correctionService = correctionService ?? throw new ArgumentNullException(nameof(correctionService));
 
         this.AvailableCorrectionModes = LocalizedEnumOption<ETextCorrectionMode>.CreateAll(localizer);
-        this.SelectedCorrectionMode = ETextCorrectionMode.GrammarAndSpelling;
-
         this.AvailableResponseModes = LocalizedEnumOption<ETextResponseMode>.CreateAll(localizer);
-        this.SelectedResponseMode = ETextResponseMode.Concise;
-
         this.AvailableLanguagesModes = LocalizedEnumOption<ETextLanguages>.CreateAll(localizer);
-        this.SelectedLanguage = ETextLanguages.English;
-
         this.AvailableModels = clientOptions.Value.Models.Select(x => x.Name).ToList();
+
+        this.SelectedCorrectionMode = ETextCorrectionMode.GrammarAndSpelling;
+        this.SelectedResponseMode = ETextResponseMode.Concise;
+        this.SelectedLanguage = ETextLanguages.English;
         this.SelectedModel = this.AvailableModels.Count > 0 ? this.AvailableModels[0] : string.Empty;
+        this.SelectedModel = string.Empty;
+        this.Text = string.Empty;
+        this.CorrectedText = string.Empty;
+        this.Duration = TimeSpan.Zero;
+        this.TokenUsage = 0;
     }
 
     [RelayCommand]
     private async Task CorrectAsync(CancellationToken cancellationToken)
     {
-        this.ErrorMessage = string.Empty;
-
         TextCorrectionOptions options = new()
         {
             TextLanguage = CultureInfo.CurrentUICulture,
@@ -67,7 +71,8 @@ internal sealed partial class TextEditorViewModel : ViewModelBase
         };
         TextCorrectionResult result = await _correctionService.CorrectAsync(this.Text, options, cancellationToken).ConfigureAwait(false);
 
-        this.CorrectedText = result.IsSuccess ? result.CorrectedText : string.Empty;
-        this.ErrorMessage = result.IsSuccess ? string.Empty : result.ErrorMessage;
+        this.CorrectedText = result.IsSuccess ? result.CorrectedText : result.ErrorMessage;
+        this.TokenUsage = result.TotalTokenUsage;
+        this.Duration = result.TotalDuration;
     }
 }
