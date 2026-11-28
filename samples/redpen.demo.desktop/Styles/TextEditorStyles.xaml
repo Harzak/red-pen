@@ -5,9 +5,11 @@
 
     <sys:Double x:Key="EditorFontSize">14</sys:Double>
     <Thickness x:Key="EditorPadding">4</Thickness>
+    <Thickness x:Key="EditorMargin">16</Thickness>
 
     <Style x:Key="RedPenTextEditorStyle" TargetType="avalon:TextEditor">
         <Setter Property="Padding" Value="{StaticResource EditorPadding}" />
+        <Setter Property="Margin" Value="{StaticResource EditorMargin}" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="FontFamily" Value="{DynamicResource {x:Static SystemFonts.MessageFontFamilyKey}}" />
         <Setter Property="FontSize" Value="{StaticResource EditorFontSize}" />
@@ -16,5 +18,32 @@
         <Setter Property="WordWrap" Value="True" />
         <Setter Property="ShowLineNumbers" Value="False" />
         <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="avalon:TextEditor">
+                    <Border x:Name="RootBorder"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            ClipToBounds="True" CornerRadius="4">
+                        <ScrollViewer Name="PART_ScrollViewer"
+                                      Padding="{TemplateBinding Padding}"
+                                      HorizontalContentAlignment="Left" VerticalContentAlignment="Top"
+                                      Background="{TemplateBinding Background}"
+                                      CanContentScroll="True"
+                                      Content="{Binding TextArea, RelativeSource={RelativeSource TemplatedParent}}"
+                                      Focusable="False"
+                                      HorizontalScrollBarVisibility="{TemplateBinding HorizontalScrollBarVisibility}"
+                                      VerticalScrollBarVisibility="{TemplateBinding VerticalScrollBarVisibility}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="RootBorder" Property="Background" Value="{DynamicResource TextControlBackgroundPointerOver}" />
+                            <Setter TargetName="PART_ScrollViewer" Property="Background" Value="{DynamicResource TextControlBackgroundPointerOver}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
 </ResourceDictionary>

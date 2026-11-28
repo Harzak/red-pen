@@ -15,9 +15,12 @@
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
-        <avalon:TextEditor Grid.Row="0" />
-        <Grid Grid.Row="1" Margin="0,8">
+
+        <avalon:TextEditor Grid.Row="0" Style="{StaticResource RedPenTextEditorStyle}" />
+
+        <Grid x:Name="test" Grid.Row="1" Margin="0,0" VerticalAlignment="Center">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
@@ -25,56 +28,50 @@
             </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
-            <StackPanel Grid.Row="0" Grid.Column="0" Margin="16,0" VerticalAlignment="Center"
-                        Orientation="Horizontal">
-                <ComboBox MinWidth="140" Margin="0,0,8,0" DisplayMemberPath="DisplayName"
+
+            <StackPanel Grid.Row="0" Grid.Column="0" Margin="16,0" Orientation="Horizontal">
+                <ComboBox Margin="0,0,8,0" DisplayMemberPath="DisplayName"
                           ItemsSource="{Binding AvailableLanguagesModes}"
                           SelectedValue="{Binding SelectedLanguage}"
                           SelectedValuePath="Value" />
-                <ComboBox MinWidth="140" Margin="0,0,8,0" DisplayMemberPath="DisplayName"
+                <ComboBox Margin="0,0,8,0" DisplayMemberPath="DisplayName"
                           ItemsSource="{Binding AvailableCorrectionModes}"
                           SelectedValue="{Binding SelectedCorrectionMode}"
                           SelectedValuePath="Value" />
-                <ComboBox MinWidth="140" DisplayMemberPath="DisplayName"
+                <ComboBox DisplayMemberPath="DisplayName"
                           ItemsSource="{Binding AvailableResponseModes}"
                           SelectedValue="{Binding SelectedResponseMode}"
                           SelectedValuePath="Value" />
             </StackPanel>
+
             <Button Grid.Row="0" Grid.Column="1" MinWidth="180" MinHeight="40"
                     Padding="16,8" VerticalAlignment="Center"
                     Command="{Binding CorrectCommand}"
                     Content="{x:Static res:Strings.TextEditor_CorrectButton}" />
-            <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" HorizontalAlignment="Center"
-                       Foreground="IndianRed"
-                       Text="{Binding ErrorMessage}"
-                       TextWrapping="Wrap" />
-            <Grid Grid.Row="0" Grid.Column="2" Margin="16,0" HorizontalAlignment="Right"
-                  VerticalAlignment="Center">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
-                <TextBlock Grid.Row="0" Grid.Column="0" Margin="0,0,8,4" Text="Time:" />
-                <TextBlock Grid.Row="0" Grid.Column="1" Margin="0,0,24,4" Text="00:00:00" />
-                <TextBlock Grid.Row="0" Grid.Column="2" Margin="0,0,8,4" Text="Model:" />
-                <TextBlock Grid.Row="0" Grid.Column="3" Margin="0,0,0,4" Text="model-name" />
-                <TextBlock Grid.Row="1" Grid.Column="0" Margin="0,0,8,0" Text="Usage:" />
-                <TextBlock Grid.Row="1" Grid.Column="1" Margin="0,0,24,0" Text="0 tokens" />
-                <TextBlock Grid.Row="1" Grid.Column="2" Margin="0,0,8,0" Text="Status:" />
-                <TextBlock Grid.Row="1" Grid.Column="3" Text="Offline" />
-            </Grid>
+
+            <StackPanel Grid.Row="0" Grid.Column="2" Margin="16,0" HorizontalAlignment="Right"
+                        VerticalAlignment="Center" Orientation="Horizontal">
+
+                <ComboBox Margin="0,0,24,0" VerticalAlignment="Center" SelectedIndex="0">
+                    <ComboBoxItem Content="model-a" />
+                    <ComboBoxItem Content="model-b" />
+                </ComboBox>
+                <TextBlock Margin="0,0,8,0" VerticalAlignment="Center" Text="Status:" />
+                <TextBlock VerticalAlignment="Center" Text="Offline" />
+            </StackPanel>
         </Grid>
+
         <TextBox Grid.Row="2" Margin="16" Padding="4" BorderThickness="0"
                  FontSize="14" IsReadOnly="True"
                  Text="{Binding CorrectedText, Mode=OneWay}"
                  TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" />
+
+        <StackPanel Grid.Row="3" Margin="16,0,16,8" Orientation="Horizontal">
+            <TextBlock Margin="0,0,8,0" VerticalAlignment="Center" Text="Time:" />
+            <TextBlock Margin="0,0,24,0" VerticalAlignment="Center" Text="00:00:00" />
+            <TextBlock Margin="0,0,8,0" Text="Usage:" />
+            <TextBlock Margin="0,0,8,0" Text="0 tokens" />
+        </StackPanel>
     </Grid>
 </UserControl>
