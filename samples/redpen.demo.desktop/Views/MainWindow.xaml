@@ -1,8 +1,17 @@
-<Window x:Class="redpen.demo.desktop.Views.MainWindow" x:ClassModifier="internal"
+<Window x:Class="redpen.demo.desktop.Views.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:res="clr-namespace:redpen.resources;assembly=redpen.resources"
+        xmlns:viewmodels="clr-namespace:redpen.demo.desktop.ViewModels"
+        Title="{x:Static res:Strings.MainWindow_Title}"
+        Width="800"
+        Height="450"
+        d:DataContext="{d:DesignInstance Type=viewmodels:MainViewModel}"
+        x:ClassModifier="internal"
         ThemeMode="Dark"
-        Title="{Binding Title}" Height="450" Width="800">
+        mc:Ignorable="d">
     <ContentControl Content="{Binding TextEditor}" />
 </Window>
 

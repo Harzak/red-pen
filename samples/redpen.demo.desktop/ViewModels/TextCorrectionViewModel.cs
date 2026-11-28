@@ -3,19 +3,21 @@ namespace redpen.demo.desktop.ViewModels;
 internal sealed partial class TextEditorViewModel : ViewModelBase
 {
     private readonly ITextCorrectionService _correctionService;
-    private readonly ILocalizer _localizer;
 
-    public string CorrectButtonLabel => _localizer[StringKeys.TextEditorCorrectButton];
+    public IReadOnlyList<LocalizedEnumOption<ETextCorrectionMode>> AvailableCorrectionModes { get; }
 
-    public IReadOnlyList<ETextCorrectionMode> CorrectionModes { get; } = [ETextCorrectionMode.GrammarAndSpelling, ETextCorrectionMode.StyleAndTone];
+    public IReadOnlyList<LocalizedEnumOption<ETextResponseMode>> AvailableResponseModes { get; }
 
-    public IReadOnlyList<ETextResponseMode> ResponseModes { get; } = [ETextResponseMode.Concise, ETextResponseMode.Detailed];
-
-    [ObservableProperty]
-    private ETextCorrectionMode _selectedCorrectionMode = ETextCorrectionMode.GrammarAndSpelling;
+    public IReadOnlyList<LocalizedEnumOption<ETextLanguages>> AvailableLanguagesModes { get; }
 
     [ObservableProperty]
-    private ETextResponseMode _selectedResponseMode = ETextResponseMode.Concise;
+    private ETextCorrectionMode _selectedCorrectionMode;
+
+    [ObservableProperty]
+    private ETextResponseMode _selectedResponseMode;
+
+    [ObservableProperty]
+    private ETextLanguages _selectedLanguage;
 
     [ObservableProperty]
     private string _text = string.Empty;
@@ -32,7 +34,13 @@ internal sealed partial class TextEditorViewModel : ViewModelBase
         ArgumentNullException.ThrowIfNull(localizer);
 
         _correctionService = correctionService;
-        _localizer = localizer;
+
+        this.AvailableCorrectionModes = LocalizedEnumOption<ETextCorrectionMode>.CreateAll(localizer);
+        this.AvailableResponseModes = LocalizedEnumOption<ETextResponseMode>.CreateAll(localizer);
+        this.AvailableLanguagesModes = LocalizedEnumOption<ETextLanguages>.CreateAll(localizer);
+        this.SelectedCorrectionMode = ETextCorrectionMode.GrammarAndSpelling;
+        this.SelectedResponseMode = ETextResponseMode.Concise;
+        this.SelectedLanguage = ETextLanguages.English;
     }
 
     [RelayCommand]

@@ -21,4 +21,52 @@
   <data name="TextEditor_UnexpectedError" xml:space="preserve">
 	<value>An unexpected error occurred while correcting the text.</value>
   </data>
+  <data name="ETextCorrectionMode_GrammarAndSpelling" xml:space="preserve">
+	<value>Grammar and spelling</value>
+  </data>
+  <data name="ETextCorrectionMode_StyleAndTone" xml:space="preserve">
+	<value>Style and tone</value>
+  </data>
+  <data name="ETextResponseMode_Concise" xml:space="preserve">
+	<value>Concise</value>
+  </data>
+  <data name="ETextResponseMode_Detailed" xml:space="preserve">
+	<value>Detailed, with explanations</value>
+  </data>
+  <data name="ETextLanguages_English" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="ETextLanguages_Spanish" xml:space="preserve">
+    <value>Spanish</value>
+  </data>
+  <data name="ETextLanguages_French" xml:space="preserve">
+    <value>French</value>
+  </data>
+  <data name="ETextLanguages_German" xml:space="preserve">
+    <value>German</value>
+  </data>
+  <data name="ETextLanguages_Italian" xml:space="preserve">
+    <value>Italian</value>
+  </data>
+  <data name="ETextLanguages_Portuguese" xml:space="preserve">
+    <value>Portuguese</value>
+  </data>
+  <data name="ETextLanguages_Dutch" xml:space="preserve">
+    <value>Dutch</value>
+  </data>
+  <data name="ETextLanguages_Russian" xml:space="preserve">
+    <value>Russian</value>
+  </data>
+  <data name="ETextLanguages_ChineseSimplified" xml:space="preserve">
+    <value>Chinese (Simplified)</value>
+  </data>
+  <data name="ETextLanguages_ChineseTraditional" xml:space="preserve">
+    <value>Chinese (Traditional)</value>
+  </data>
+  <data name="ETextLanguages_Japanese" xml:space="preserve">
+    <value>Japanese</value>
+  </data>
+  <data name="ETextLanguages_Korean" xml:space="preserve">
+    <value>Korean</value>
+  </data>
 </root>
