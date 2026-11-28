@@ -12,6 +12,7 @@ global using redpen.resources;
 
 /// .NET
 global using Microsoft.Extensions.DependencyInjection;
+global using Microsoft.Extensions.Options;
 
 
 /// CommunityToolkit

@@ -5,7 +5,7 @@ internal sealed class TextCorrectionService : ITextCorrectionService
     private const string RESPONSE_SCHEMA_DESCRIPTION = "The corrected text and an explanation of the correction.";
     private const string USER_PROMPT_PREFIX = "The text to be corrected";
 
-    private readonly IChatClient _chatClient;
+    private readonly IChatClientFactory _chatClientFactory;
     private readonly IPromptFactory _promptFactory;
 
     public TextCorrectionService(IChatClientFactory chatClientFactory, IPromptFactory promptFactory)
@@ -13,7 +13,7 @@ internal sealed class TextCorrectionService : ITextCorrectionService
         ArgumentNullException.ThrowIfNull(chatClientFactory);
         ArgumentNullException.ThrowIfNull(promptFactory);
 
-        _chatClient = chatClientFactory.CreateChatClient();
+        _chatClientFactory = chatClientFactory;
         _promptFactory = promptFactory;
     }
 
@@ -41,7 +41,8 @@ internal sealed class TextCorrectionService : ITextCorrectionService
         ChatMessage instruction = new(ChatRole.System, instructionText);
         ChatMessage userText = new(ChatRole.User, $"{USER_PROMPT_PREFIX}: \"{text}\"");
 
-        ChatResponse<TextCorrectionResponse> response = await _chatClient.GetResponseAsync<TextCorrectionResponse>(
+        IChatClient chatClient = _chatClientFactory.CreateChatClient(options.Model);
+        ChatResponse<TextCorrectionResponse> response = await chatClient.GetResponseAsync<TextCorrectionResponse>(
             messages: [instruction, userText],
             chatOptions,
             useJsonSchemaResponseFormat: false,

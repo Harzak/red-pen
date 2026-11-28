@@ -53,10 +53,9 @@
             <StackPanel Grid.Row="0" Grid.Column="2" Margin="16,0" HorizontalAlignment="Right"
                         VerticalAlignment="Center" Orientation="Horizontal">
 
-                <ComboBox Margin="0,0,24,0" VerticalAlignment="Center" SelectedIndex="0">
-                    <ComboBoxItem Content="model-a" />
-                    <ComboBoxItem Content="model-b" />
-                </ComboBox>
+                <ComboBox Margin="0,0,24,0" VerticalAlignment="Center"
+                                          ItemsSource="{Binding AvailableModels}"
+                                          SelectedItem="{Binding SelectedModel}" />
                 <TextBlock Margin="0,0,8,0" VerticalAlignment="Center" Text="Status:" />
                 <TextBlock VerticalAlignment="Center" Text="Offline" />
             </StackPanel>
@@ -73,5 +72,6 @@
             <TextBlock Margin="0,0,8,0" Text="Usage:" />
             <TextBlock Margin="0,0,8,0" Text="0 tokens" />
         </StackPanel>
+
     </Grid>
 </UserControl>

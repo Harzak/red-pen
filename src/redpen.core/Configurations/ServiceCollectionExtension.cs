@@ -28,7 +28,7 @@ public static class ServiceCollectionExtension
         ArgumentNullException.ThrowIfNull(services);
         ArgumentNullException.ThrowIfNull(configureOptions);
 
-        services.Configure<ChatClientOptions>(configureOptions.GetSection("ChatClient").Bind);
+        services.Configure<ChatClientSettings>(configureOptions.GetSection("ChatClient").Bind);
 
         return services;
     }

@@ -2,5 +2,5 @@
 
 internal interface IChatClientFactory
 {
-    IChatClient CreateChatClient();
+    IChatClient CreateChatClient(string? model);
 }

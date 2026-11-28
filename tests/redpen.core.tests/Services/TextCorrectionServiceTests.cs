@@ -22,7 +22,7 @@ public sealed class TextCorrectionServiceTests
             .Returns(chatResponse);
 
         IChatClientFactory chatClientFactory = A.Fake<IChatClientFactory>();
-        A.CallTo(() => chatClientFactory.CreateChatClient()).Returns(chatClient);
+        A.CallTo(() => chatClientFactory.CreateChatClient(A<string?>._)).Returns(chatClient);
 
         IPromptFactory promptFactory = A.Fake<IPromptFactory>();
         A.CallTo(() => promptFactory.CreateTextCorrectionPrompt(A<ETextCorrectionMode>._, A<ETextResponseMode>._, A<CultureInfo?>._))
@@ -59,7 +59,7 @@ public sealed class TextCorrectionServiceTests
             .Returns(chatResponse);
 
         IChatClientFactory chatClientFactory = A.Fake<IChatClientFactory>();
-        A.CallTo(() => chatClientFactory.CreateChatClient()).Returns(chatClient);
+        A.CallTo(() => chatClientFactory.CreateChatClient(A<string?>._)).Returns(chatClient);
 
         IPromptFactory promptFactory = A.Fake<IPromptFactory>();
         A.CallTo(() => promptFactory.CreateTextCorrectionPrompt(A<ETextCorrectionMode>._, A<ETextResponseMode>._, A<CultureInfo?>._))
@@ -99,7 +99,7 @@ public sealed class TextCorrectionServiceTests
             .Returns(chatResponse);
 
         IChatClientFactory chatClientFactory = A.Fake<IChatClientFactory>();
-        A.CallTo(() => chatClientFactory.CreateChatClient()).Returns(chatClient);
+        A.CallTo(() => chatClientFactory.CreateChatClient(A<string?>._)).Returns(chatClient);
 
         IPromptFactory promptFactory = A.Fake<IPromptFactory>();
         A.CallTo(() => promptFactory.CreateTextCorrectionPrompt(A<ETextCorrectionMode>._, A<ETextResponseMode>._, A<CultureInfo?>._))
@@ -116,3 +116,4 @@ public sealed class TextCorrectionServiceTests
         result.TotalTokenUsage.Should().Be(42);
     }
 }
+
