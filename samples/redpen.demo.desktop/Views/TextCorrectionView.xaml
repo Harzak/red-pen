@@ -19,7 +19,7 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <controls:CorrectionTextEditor Grid.Row="0" BindableText="{Binding Text, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource RedPenTextEditorStyle}" />
+        <controls:CorrectionTextEditor Grid.Row="0" BindableText="{Binding Text, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource RedPenTextCorrectionStyle}" />
 
         <Grid x:Name="test" Grid.Row="1" Margin="0,0" VerticalAlignment="Center">
             <Grid.ColumnDefinitions>
@@ -62,10 +62,7 @@
             </StackPanel>
         </Grid>
 
-        <TextBox Grid.Row="2" Margin="16" Padding="4" BorderThickness="0"
-                 FontSize="14" IsReadOnly="True"
-                 Text="{Binding CorrectedText, Mode=OneWay}"
-                 TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" />
+        <TextBox Grid.Row="2" Style="{StaticResource RedPenReadOnlyTextBoxStyle}" Text="{Binding CorrectedText, Mode=OneWay}" />
 
         <StackPanel Grid.Row="3" Margin="16,0,16,8" Orientation="Horizontal">
             <TextBlock Margin="0,0,8,0" VerticalAlignment="Center" Text="Total duration:" />

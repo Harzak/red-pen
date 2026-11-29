@@ -7,7 +7,7 @@
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="Styles/TextEditorStyles.xaml" />
+                <ResourceDictionary Source="Styles/TextCorrectionStyles.xaml" />
             </ResourceDictionary.MergedDictionaries>
             <DataTemplate DataType="{x:Type vm:TextEditorViewModel}">
                 <views:TextEditorView />
