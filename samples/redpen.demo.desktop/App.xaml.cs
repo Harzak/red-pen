@@ -1,4 +1,6 @@
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
+using NLog.Extensions.Logging;
 
 namespace redpen.demo.desktop;
 
@@ -15,6 +17,9 @@ internal sealed partial class App : Application
             Args = e.Args,
             ContentRootPath = AppContext.BaseDirectory,
         });
+
+        builder.Logging.ClearProviders();
+        builder.Logging.AddNLog();
 
         builder.Services.AddCoreDependencies();
         builder.Services.ConfigureCoreDependencies(builder.Configuration);

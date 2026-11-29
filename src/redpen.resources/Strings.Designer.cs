@@ -23,6 +23,8 @@ public static class Strings
 
     public static string TextEditor_CorrectButton => GetString(nameof(TextEditor_CorrectButton));
 
+    public static string TextEditor_CancelButton => GetString(nameof(TextEditor_CancelButton));
+
     public static string TextEditor_UnexpectedError => GetString(nameof(TextEditor_UnexpectedError));
 
     public static string ETextCorrectionMode_GrammarAndSpelling => GetString(nameof(ETextCorrectionMode_GrammarAndSpelling));

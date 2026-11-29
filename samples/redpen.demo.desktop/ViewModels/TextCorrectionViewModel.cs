@@ -59,7 +59,7 @@ internal sealed partial class TextEditorViewModel : ViewModelBase
         this.TokenUsage = 0;
     }
 
-    [RelayCommand]
+    [RelayCommand(IncludeCancelCommand = true)]
     private async Task CorrectAsync(CancellationToken cancellationToken)
     {
         TextCorrectionOptions options = new()
@@ -69,7 +69,19 @@ internal sealed partial class TextEditorViewModel : ViewModelBase
             ResponseMode = this.SelectedResponseMode,
             Model = this.SelectedModel,
         };
-        TextCorrectionResult result = await _correctionService.CorrectAsync(this.Text, options, cancellationToken).ConfigureAwait(false);
+
+        TextCorrectionResult result;
+        try
+        {
+            result = await _correctionService.CorrectAsync(this.Text, options, cancellationToken).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            this.CorrectedText = string.Empty;
+            this.TokenUsage = 0;
+            this.Duration = TimeSpan.Zero;
+            return;
+        }
 
         this.CorrectedText = result.IsSuccess ? result.CorrectedText : result.ErrorMessage;
         this.TokenUsage = result.TotalTokenUsage;

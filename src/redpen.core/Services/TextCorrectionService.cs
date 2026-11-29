@@ -17,6 +17,7 @@ internal sealed class TextCorrectionService : ITextCorrectionService
         _promptFactory = promptFactory;
     }
 
+    /// <inheritdoc/>
     public async Task<TextCorrectionResult> CorrectAsync(string text, TextCorrectionOptions options, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(options);
@@ -42,6 +43,7 @@ internal sealed class TextCorrectionService : ITextCorrectionService
         ChatMessage userText = new(ChatRole.User, $"{USER_PROMPT_PREFIX}: \"{text}\"");
 
         IChatClient chatClient = _chatClientFactory.CreateChatClient(options.Model);
+
         ChatResponse<TextCorrectionResponse> response = await chatClient.GetResponseAsync<TextCorrectionResponse>(
             messages: [instruction, userText],
             chatOptions,

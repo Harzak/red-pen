@@ -46,10 +46,13 @@
                           SelectedValuePath="Value" />
             </StackPanel>
 
-            <Button Grid.Row="0" Grid.Column="1" MinWidth="180" MinHeight="40"
-                    Padding="16,8" VerticalAlignment="Center"
-                    Command="{Binding CorrectCommand}"
-                    Content="{x:Static res:Strings.TextEditor_CorrectButton}" />
+            <controls:CancellableButton Grid.Row="0" Grid.Column="1" MinWidth="180" MinHeight="40"
+                                        Padding="16,8" VerticalAlignment="Center"
+                                        CancelCommand="{Binding CorrectCancelCommand}"
+                                        CancelContent="{x:Static res:Strings.TextEditor_CancelButton}"
+                                        IsRunning="{Binding CorrectCommand.IsRunning, Mode=OneWay}"
+                                        RunCommand="{Binding CorrectCommand}"
+                                        RunContent="{x:Static res:Strings.TextEditor_CorrectButton}" />
 
             <StackPanel Grid.Row="0" Grid.Column="2" Margin="16,0" HorizontalAlignment="Right"
                         VerticalAlignment="Center" Orientation="Horizontal">
