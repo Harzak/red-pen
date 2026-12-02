@@ -64,9 +64,11 @@
             <StackPanel Grid.Row="0" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center"
                         Orientation="Horizontal">
 
-                <ComboBox Margin="0,0,24,0" VerticalAlignment="Center"
+                <ComboBox Margin="0,0,8,0" VerticalAlignment="Center"
                           ItemsSource="{Binding AvailableModels}"
                           SelectedItem="{Binding SelectedModel}" />
+                <Button Margin="0,0,24,0" MinHeight="24" Padding="8,2" VerticalAlignment="Center"
+                        Command="{Binding CheckHostCommand}" Content="Check host" />
                 <TextBlock Margin="0,0,8,0" VerticalAlignment="Center" Text="Status:" />
                 <TextBlock Margin="0,0,2,0" VerticalAlignment="Center" Text="{Binding Status, Converter={StaticResource TextEditorStatusConverter}}" />
             </StackPanel>

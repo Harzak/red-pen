@@ -9,6 +9,7 @@ global using redpen.abstractions.Enums;
 global using redpen.abstractions.Options;
 global using redpen.abstractions.Results;
 global using redpen.abstractions.Services;
+global using redpen.utils.Results;
 global using redpen.resources;
 
 /// .NET

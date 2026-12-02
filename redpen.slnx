@@ -10,6 +10,7 @@
   <Folder Name="/Tests/">
     <Project Path="tests/redpen.core.tests/redpen.core.tests.csproj" Id="082d8d7e-1606-457d-9829-03526b047897" />
   </Folder>
+  <Project Path="src/redpen.utils/redpen.utils.csproj" Id="06ede46e-25c2-4fb0-b1a4-4e9b3cac8a13" />
   <Project Path="src/redpen.abstractions/redpen.abstractions.csproj" Id="f5c402cf-0511-4262-b96f-80342da278b1" />
   <Project Path="src/redpen.core/redpen.core.csproj" />
   <Project Path="src/redpen.resources/redpen.resources.csproj" />

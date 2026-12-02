@@ -7,9 +7,10 @@ global using redpen.core.LogMessages;
 global using redpen.core.Models;
 global using redpen.core.Services;
 global using redpen.abstractions.Services;
+global using redpen.abstractions.Results;
 global using redpen.abstractions.Enums;
 global using redpen.abstractions.Options;
-global using redpen.abstractions.Results;
+global using redpen.utils.Results;
 
 /// .NET
 global using Microsoft.Extensions.DependencyInjection;

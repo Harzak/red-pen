@@ -1,4 +1,4 @@
-﻿namespace redpen.abstractions.Results;
+﻿namespace redpen.utils.Results;
 
 /// <summary>
 /// Represents the result of an operation with success/failure status and error handling capabilities.

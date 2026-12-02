@@ -4,4 +4,8 @@
     <PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="11.0.1" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\redpen.utils\redpen.utils.csproj" />
+  </ItemGroup>
+
 </Project>

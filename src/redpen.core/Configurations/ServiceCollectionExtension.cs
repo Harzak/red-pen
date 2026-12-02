@@ -14,7 +14,10 @@ public static class ServiceCollectionExtension
 
         services.AddSingleton<ITextCorrectionService, TextCorrectionService>();
         services.AddSingleton<IChatClientFactory, ChatClientFactory>();
+        services.AddSingleton<IChatHostHealthService, ChatHostHealthService>();
+        services.AddSingleton<IChatHostHealthCheckerFactory, ChatHostHealthCheckerFactory>();
         services.AddSingleton<IPromptFactory, PromptFactory>();
+
 
         services.AddTransient<LoggingHttpMessageHandler>();
         services.AddHttpClient(HttpClientConsts.CHAT_CLIENT_NAME)

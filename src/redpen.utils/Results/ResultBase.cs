@@ -1,4 +1,4 @@
-﻿namespace redpen.abstractions.Results;
+﻿namespace redpen.utils.Results;
 
 /// <summary>
 /// Provides an abstract base class for operation results with success/failure status and error handling.

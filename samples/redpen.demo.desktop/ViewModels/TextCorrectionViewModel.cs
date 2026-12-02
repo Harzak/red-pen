@@ -3,6 +3,7 @@ namespace redpen.demo.desktop.ViewModels;
 internal sealed partial class TextEditorViewModel : ViewModelBase
 {
     private readonly ITextCorrectionService _correctionService;
+    private readonly IChatHostHealthService _healthService;
 
     #region Bindings
     public IReadOnlyList<LocalizedEnumOption<ETextCorrectionMode>> AvailableCorrectionModes { get; }
@@ -42,14 +43,16 @@ internal sealed partial class TextEditorViewModel : ViewModelBase
     #endregion
 
     public TextEditorViewModel(
-        ITextCorrectionService correctionService, 
-        ILocalizer localizer, 
+        ITextCorrectionService correctionService,
+        IChatHostHealthService healthService,
+        ILocalizer localizer,
         IOptions<ChatClientSettings> clientOptions)
     {
         ArgumentNullException.ThrowIfNull(localizer);
         ArgumentNullException.ThrowIfNull(clientOptions);
 
         _correctionService = correctionService ?? throw new ArgumentNullException(nameof(correctionService));
+        _healthService = healthService ?? throw new ArgumentNullException(nameof(healthService));
 
         this.AvailableCorrectionModes = LocalizedEnumOption<ETextCorrectionMode>.CreateAll(localizer);
         this.AvailableResponseModes = LocalizedEnumOption<ETextResponseMode>.CreateAll(localizer);
@@ -65,6 +68,37 @@ internal sealed partial class TextEditorViewModel : ViewModelBase
         this.Duration = TimeSpan.Zero;
         this.TokenUsage = 0;
         this.Status = ETextEditorStatus.Ready;
+    }
+
+    [RelayCommand(IncludeCancelCommand = true)]
+    private async Task CheckHostAsync(CancellationToken cancellationToken) // no button, use initialize to check host health on viewmodel initialization
+    {
+        this.Status = ETextEditorStatus.Correcting;
+
+        try
+        {
+            OperationResult result = await _healthService.CheckAsync(this.SelectedModel, cancellationToken).ConfigureAwait(false);
+
+            this.Status = result.IsSuccess ? ETextEditorStatus.Ready : ETextEditorStatus.Failed;
+            if (result.IsFailed)
+            {
+                this.CorrectedText = result.ErrorMessage;
+            }
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            this.Status = ETextEditorStatus.Canceled;
+        }
+        catch (InvalidOperationException exception)
+        {
+            this.CorrectedText = exception.Message;
+            this.Status = ETextEditorStatus.Failed;
+        }
+        catch (NotSupportedException exception)
+        {
+            this.CorrectedText = exception.Message;
+            this.Status = ETextEditorStatus.Failed;
+        }
     }
 
     [RelayCommand(IncludeCancelCommand = true)]
@@ -84,6 +118,15 @@ internal sealed partial class TextEditorViewModel : ViewModelBase
         TextCorrectionResult result;
         try
         {
+            OperationResult healthResult = await _healthService.CheckAsync(this.SelectedModel, cancellationToken).ConfigureAwait(false);
+            if (healthResult.IsFailed)
+            {
+                this.CorrectedText = healthResult.ErrorMessage;
+                this.Duration = TimeSpan.Zero;
+                this.Status = ETextEditorStatus.Failed;
+                return;
+            }
+
             result = await _correctionService.CorrectAsync(this.Text, options, cancellationToken).ConfigureAwait(false);
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
@@ -91,6 +134,20 @@ internal sealed partial class TextEditorViewModel : ViewModelBase
             this.CorrectedText = string.Empty;
             this.Duration = TimeSpan.Zero;
             this.Status = ETextEditorStatus.Canceled;
+            return;
+        }
+        catch (InvalidOperationException exception)
+        {
+            this.CorrectedText = exception.Message;
+            this.Duration = TimeSpan.Zero;
+            this.Status = ETextEditorStatus.Failed;
+            return;
+        }
+        catch (NotSupportedException exception)
+        {
+            this.CorrectedText = exception.Message;
+            this.Duration = TimeSpan.Zero;
+            this.Status = ETextEditorStatus.Failed;
             return;
         }
 

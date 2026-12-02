@@ -1,4 +1,4 @@
-﻿namespace redpen.abstractions.Interfaces;
+﻿namespace redpen.utils.Interfaces;
 
 /// <summary>
 /// Defines the contract for operation results that indicate success or failure status.
