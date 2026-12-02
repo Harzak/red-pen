@@ -25,6 +25,14 @@ public static class Strings
 
     public static string TextEditor_CancelButton => GetString(nameof(TextEditor_CancelButton));
 
+    public static string TextEditor_StatusReady => GetString(nameof(TextEditor_StatusReady));
+
+    public static string TextEditor_StatusCorrecting => GetString(nameof(TextEditor_StatusCorrecting));
+
+    public static string TextEditor_StatusCanceled => GetString(nameof(TextEditor_StatusCanceled));
+
+    public static string TextEditor_StatusFailed => GetString(nameof(TextEditor_StatusFailed));
+
     public static string TextEditor_UnexpectedError => GetString(nameof(TextEditor_UnexpectedError));
 
     public static string ETextCorrectionMode_GrammarAndSpelling => GetString(nameof(ETextCorrectionMode_GrammarAndSpelling));

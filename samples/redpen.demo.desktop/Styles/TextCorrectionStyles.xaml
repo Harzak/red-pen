@@ -5,12 +5,10 @@
 
     <sys:Double x:Key="EditorFontSize">14</sys:Double>
     <Thickness x:Key="EditorPadding">4</Thickness>
-    <Thickness x:Key="EditorMargin">16</Thickness>
     <SolidColorBrush x:Key="EditorBorderBrush" Color="#66808080" />
 
     <Style x:Key="RedPenTextCorrectionStyle" TargetType="avalon:TextEditor">
         <Setter Property="Padding" Value="{StaticResource EditorPadding}" />
-        <Setter Property="Margin" Value="{StaticResource EditorMargin}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="BorderBrush" Value="{StaticResource EditorBorderBrush}" />
         <Setter Property="FontFamily" Value="{DynamicResource {x:Static SystemFonts.MessageFontFamilyKey}}" />
@@ -51,7 +49,6 @@
 
     <Style x:Key="RedPenReadOnlyTextBoxStyle" TargetType="TextBox">
         <Setter Property="Padding" Value="{StaticResource EditorPadding}" />
-        <Setter Property="Margin" Value="{StaticResource EditorMargin}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="BorderBrush" Value="{StaticResource EditorBorderBrush}" />
         <Setter Property="FontFamily" Value="{DynamicResource {x:Static SystemFonts.MessageFontFamilyKey}}" />
@@ -79,5 +76,22 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+    </Style>
+    <Style x:Key="RunningPlaceholderTextBlockStyle" BasedOn="{StaticResource {x:Type TextBlock}}" TargetType="TextBlock">
+        <Setter Property="Margin" Value="0,0,24,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding CorrectCommand.IsRunning}" Value="True">
+                <Setter Property="Text" Value="-" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="RedPenDurationTextBlockStyle" BasedOn="{StaticResource RunningPlaceholderTextBlockStyle}" TargetType="TextBlock">
+        <Setter Property="Text" Value="{Binding Duration, StringFormat='{}{0:mm\\:ss\\.f}'}" />
+    </Style>
+
+    <Style x:Key="RedPenTokenUsageTextBlockStyle" BasedOn="{StaticResource RunningPlaceholderTextBlockStyle}" TargetType="TextBlock">
+        <Setter Property="Text" Value="{Binding TokenUsage}" />
     </Style>
 </ResourceDictionary>

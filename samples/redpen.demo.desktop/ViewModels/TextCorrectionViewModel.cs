@@ -4,6 +4,7 @@ internal sealed partial class TextEditorViewModel : ViewModelBase
 {
     private readonly ITextCorrectionService _correctionService;
 
+    #region Bindings
     public IReadOnlyList<LocalizedEnumOption<ETextCorrectionMode>> AvailableCorrectionModes { get; }
 
     public IReadOnlyList<LocalizedEnumOption<ETextResponseMode>> AvailableResponseModes { get; }
@@ -36,7 +37,14 @@ internal sealed partial class TextEditorViewModel : ViewModelBase
     [ObservableProperty]
     private long _tokenUsage;
 
-    public TextEditorViewModel(ITextCorrectionService correctionService, ILocalizer localizer, IOptions<ChatClientSettings> clientOptions)
+    [ObservableProperty]
+    private ETextEditorStatus _status;
+    #endregion
+
+    public TextEditorViewModel(
+        ITextCorrectionService correctionService, 
+        ILocalizer localizer, 
+        IOptions<ChatClientSettings> clientOptions)
     {
         ArgumentNullException.ThrowIfNull(localizer);
         ArgumentNullException.ThrowIfNull(clientOptions);
@@ -52,11 +60,11 @@ internal sealed partial class TextEditorViewModel : ViewModelBase
         this.SelectedResponseMode = ETextResponseMode.Concise;
         this.SelectedLanguage = ETextLanguages.English;
         this.SelectedModel = this.AvailableModels.Count > 0 ? this.AvailableModels[0] : string.Empty;
-        this.SelectedModel = string.Empty;
         this.Text = string.Empty;
         this.CorrectedText = string.Empty;
         this.Duration = TimeSpan.Zero;
         this.TokenUsage = 0;
+        this.Status = ETextEditorStatus.Ready;
     }
 
     [RelayCommand(IncludeCancelCommand = true)]
@@ -70,6 +78,9 @@ internal sealed partial class TextEditorViewModel : ViewModelBase
             Model = this.SelectedModel,
         };
 
+        this.Status = ETextEditorStatus.Correcting;
+        this.TokenUsage = 0;
+
         TextCorrectionResult result;
         try
         {
@@ -78,13 +89,14 @@ internal sealed partial class TextEditorViewModel : ViewModelBase
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
             this.CorrectedText = string.Empty;
-            this.TokenUsage = 0;
             this.Duration = TimeSpan.Zero;
+            this.Status = ETextEditorStatus.Canceled;
             return;
         }
 
         this.CorrectedText = result.IsSuccess ? result.CorrectedText : result.ErrorMessage;
         this.TokenUsage = result.TotalTokenUsage;
         this.Duration = result.TotalDuration;
+        this.Status = result.IsSuccess ? ETextEditorStatus.Ready : ETextEditorStatus.Failed;
     }
 }

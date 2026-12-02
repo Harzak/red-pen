@@ -126,6 +126,18 @@
   <data name="TextEditor_CancelButton" xml:space="preserve">
     <value>Cancel</value>
   </data>
+  <data name="TextEditor_StatusReady" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="TextEditor_StatusCorrecting" xml:space="preserve">
+    <value>Correcting...</value>
+  </data>
+  <data name="TextEditor_StatusCanceled" xml:space="preserve">
+    <value>Canceled</value>
+  </data>
+  <data name="TextEditor_StatusFailed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
   <data name="TextEditor_UnexpectedError" xml:space="preserve">
     <value>An unexpected error occurred while correcting the text.</value>
   </data>
